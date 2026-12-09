@@ -256,10 +256,10 @@
   <div class="controls">
     <button class="ctrl all-btn active" onclick="toggleAll(this)">All</button>
     <button class="ctrl active" data-cat="comebacks" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Comebacks</button>
-    <button class="ctrl active" data-cat="Ladies" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Without Reason</button>
-    <button class="ctrl active" data-cat="And" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Logical Conjunction</button>
-    <button class="ctrl active" data-cat="Live" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Collaborative Respiration</button>
-    <button class="ctrl active" data-cat="BDapt" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">After Initial Adjustment</button>
+    <button class="ctrl active" data-cat="Covers" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Rob Erling Rode A Bike</button>
+    <button class="ctrl active" data-cat="Vowels" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Rhyming Dryer</button>
+    <button class="ctrl active" data-cat="Live" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Mischievous Mama&#39;s Boy</button>
+    <button class="ctrl active" data-cat="Miracle" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Miracle House</button>
     <div class="font-slider-wrap">
       <span class="font-slider-label">A</span>
       <input type="range" min="12" max="28" value="19" class="font-slider" id="fontSlider" oninput="setFontSize(this.value)">
@@ -331,63 +331,63 @@
 const TWITCH_CLIENT_ID    = 'umh17eumefmyh0l2ovp3sqogfo5bi1';
 const TWITCH_REDIRECT_URI = 'https://coldsnapdev.github.io/aftr-setlist/';
 const TWITCH_SCOPES       = 'channel:manage:polls';
-const STREAM_DATE_DEFAULT = '2nd December 2026';
-const SHEET_NAME = 'December 2nd Playlist';
+const STREAM_DATE_DEFAULT = '9th December 2026';
+const SHEET_NAME = 'December 9th Playlist';
 const WORKER_URL = 'https://aftr-setlist.simon-chilley.workers.dev';
 const POLL_MAX_CHARS      = 25;
 
 const data = {
   categories: [
     {
-      id: "Ladies",
-      title: "Without Reason",
-      sub: "Ladies",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=iciFwCnsyY4,ij0SQZcqnPU,fnDJOLxm1zU,0LCjDy9DZA4,diwrEUG6gBg',
+      id: "Covers",
+      title: "Rob Erling Rode A Bike",
+      sub: "Covers",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=ynAYu9NSjjw,jCrNVaXCB0k,8WOxFTrFw70,_TmMVn_fuXE,-wk3-YSrGOg',
       songs: [
-        { artist: "GFRIEND", title: "Sunrise", tag: "MV", vibe: "beautiful vocals", submitter: "dudahyucklover", sheetRow: 8, videoId: "iciFwCnsyY4" },
-        { artist: "Lee Sora ft. SUGA", title: "Song Request", tag: "", vibe: "Comforting", submitter: "Lu", sheetRow: 9, videoId: "ij0SQZcqnPU" },
-        { artist: "NEO JAPONISM", title: "IMPACT", tag: "", vibe: "", submitter: "Yuzzhi", sheetRow: 10, videoId: "fnDJOLxm1zU" },
-        { artist: "Purple Kiss", title: "Mmmh", tag: "Kai Cover", vibe: "missing purki hours", submitter: "Diz", sheetRow: 11, videoId: "0LCjDy9DZA4" },
-        { artist: "Moonbyul ft. Seulgi", title: "Selfish", tag: "", vibe: "I wanna be freeeee", submitter: "Mercy", sheetRow: 12, videoId: "diwrEUG6gBg" },
+        { artist: "TREASURE (Hyunsuk, Jihoon, Jeongwoo)", title: "Sober", tag: "Cover", vibe: "Pros", submitter: "Aqilah", sheetRow: 7, videoId: "ynAYu9NSjjw" },
+        { artist: "Dimash & Li YuGang", title: "Drunken Concubine + Diva Dance", tag: "Live", vibe: "Aliens", submitter: "Leah", sheetRow: 8, videoId: "jCrNVaXCB0k" },
+        { artist: "Jungkook", title: "Rainism", tag: "Cover", vibe: "Charismatic.", submitter: "Grace", sheetRow: 9, videoId: "8WOxFTrFw70" },
+        { artist: "Dreamcatcher", title: "Silent Night", tag: "Live", vibe: "Fun (Strobe warning)", submitter: "Mercy", sheetRow: 10, videoId: "_TmMVn_fuXE" },
+        { artist: "LU", title: "Woke Up", tag: "XG Cover", vibe: "", submitter: "Diz", sheetRow: 11, videoId: "-wk3-YSrGOg" },
       ]
     },
     {
-      id: "And",
-      title: "Logical Conjunction",
-      sub: "&",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=fwanyUf3SLU,C1YUWczBytY,skXlKxjlUoo,iPGNHy2zmzI,b7pIDVcurwo',
+      id: "Vowels",
+      title: "Rhyming Dryer",
+      sub: "Vowels",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=CgwWzmP1Kyo,m0RiufJCbVU,2iK3ccCsI6s,QdfW7YfAtc0,oy1ePVqmvJ4',
       songs: [
-        { artist: "Hui & Jinho", title: "Joy", tag: "Cover", vibe: "Underrated vocalists", submitter: "Niki", sheetRow: 14, videoId: "fwanyUf3SLU" },
-        { artist: "GD & CL", title: "The Leaders", tag: "", vibe: "Legendary", submitter: "Aya", sheetRow: 15, videoId: "C1YUWczBytY" },
-        { artist: "Bloodywood ft. BABYMETAL", title: "Bekhauf", tag: "", vibe: "🤘", submitter: "The best", sheetRow: 16, videoId: "skXlKxjlUoo" },
-        { artist: "AHOF HAN & JL", title: "Focus On You", tag: "OST", vibe: "Yearning", submitter: "AmethystCas", sheetRow: 17, videoId: "iPGNHy2zmzI" },
-        { artist: "&TEAM", title: "Most Random Weverse Live", tag: "", vibe: "chaos!", submitter: "Naomi", sheetRow: 18, videoId: "b7pIDVcurwo" },
+        { artist: "EXO", title: "Heart Attack", tag: "VCR", vibe: "Cute", submitter: "Liam", sheetRow: 13, videoId: "CgwWzmP1Kyo" },
+        { artist: "A2O SOUL", title: "Dancing In The Dark", tag: "Live", vibe: "DANCE", submitter: "Connor", sheetRow: 14, videoId: "m0RiufJCbVU" },
+        { artist: "aespa", title: "Hot Mess", tag: "MV", vibe: "", submitter: "Laker", sheetRow: 15, videoId: "2iK3ccCsI6s" },
+        { artist: "EXO-KASE", title: "Cream", tag: "", vibe: "Lovely", submitter: "Eri", sheetRow: 16, videoId: "QdfW7YfAtc0" },
+        { artist: "AMPERS&ONE", title: "King's Way", tag: "MV", vibe: "", submitter: "taz", sheetRow: 17, videoId: "oy1ePVqmvJ4" },
       ]
     },
     {
       id: "Live",
-      title: "Collaborative Respiration",
+      title: "Mischievous Mama's Boy",
       sub: "Live",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=V1jHQFlP_KU,Iu-aOxDrhA8,CJLg6_J5mdg,fglAttw4T_0,GlsmJsqXfcI',
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=83DCAtLl2Yg,kpex_V4Cf78,o9XfGz-qOnA,rFJXizJK9RA,YSrpq1x5POg',
       songs: [
-        { artist: "LAY", title: "Staring at the Sun + Step", tag: "Live", vibe: "Rich", submitter: "Leah", sheetRow: 20, videoId: "V1jHQFlP_KU" },
-        { artist: "NCT WISH", title: "Our Adventures", tag: "Live", vibe: "Babies", submitter: "Krista", sheetRow: 21, videoId: "Iu-aOxDrhA8" },
-        { artist: "Kim Jong Kook", title: "Drowning", tag: "Live", vibe: "Mosquito", submitter: "Rev", sheetRow: 22, videoId: "CJLg6_J5mdg" },
-        { artist: "BTOB", title: "Imagine", tag: "", vibe: "Vocals", submitter: "Faye", sheetRow: 23, videoId: "fglAttw4T_0" },
-        { artist: "EBiDAN", title: "Yes! Tokyo", tag: "Live", vibe: "yes", submitter: "Infin", sheetRow: 24, videoId: "GlsmJsqXfcI" },
+        { artist: "RADWIMPS", title: "Your Name", tag: "Orchestra Live", vibe: "Dramatic", submitter: "Lu", sheetRow: 19, videoId: "83DCAtLl2Yg" },
+        { artist: "HAECHAN", title: "Talented + CRZY + Love Beyond", tag: "Fancam", vibe: "sexy bear", submitter: "dudahyucklover", sheetRow: 20, videoId: "kpex_V4Cf78" },
+        { artist: "CORTIS", title: "YOUNGCREATORCREW", tag: "", vibe: "Beautiful", submitter: "Aya", sheetRow: 21, videoId: "o9XfGz-qOnA" },
+        { artist: "KOYOTE", title: "Wish", tag: "", vibe: "Cool", submitter: "Rev", sheetRow: 22, videoId: "rFJXizJK9RA" },
+        { artist: "NCT WISH", title: "Sion Design", tag: "Fancam", vibe: "eye contact tho #wifedat👀", submitter: "jaehyun licker", sheetRow: 23, videoId: "YSrpq1x5POg" },
       ]
     },
     {
-      id: "BDapt",
-      title: "After Initial Adjustment",
-      sub: "B-Dapt",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=o6KvKuSviA0,XCHHrQfF7L8,DmqLQjx77_A,pdqij5LE7Hc,Ffe36iIME70',
+      id: "Miracle",
+      title: "Miracle House",
+      sub: "Angel, Wishes, Beautiful, House",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=oYcUB6b8ifc,yzxf0aUzxvo,G62oeL14rQw,4rw9ld5FMNs,02l-aRt5f_s',
       songs: [
-        { artist: "BESTie", title: "Love Options", tag: "", vibe: "Song Virality after 13 yrs", submitter: "Neo", sheetRow: 26, videoId: "o6KvKuSviA0" },
-        { artist: "DIMO REX", title: "BLESSIN'", tag: "Dingo Freestyle", vibe: "vocals", submitter: "taz", sheetRow: 27, videoId: "XCHHrQfF7L8" },
-        { artist: "Agust D", title: "Dear My Friend", tag: "Live", vibe: "heartfelt", submitter: "Grace", sheetRow: 28, videoId: "DmqLQjx77_A" },
-        { artist: "P1Harmony", title: "Blow Up", tag: "", vibe: "", submitter: "FickleFairy", sheetRow: 29, videoId: "pdqij5LE7Hc" },
-        { artist: "TREASURE", title: "Here I Stand", tag: "", vibe: "happy tears", submitter: "Klára", sheetRow: 30, videoId: "Ffe36iIME70" },
+        { artist: "NAYEON", title: "Baby Angel", tag: "MV", vibe: "angelic", submitter: "mini", sheetRow: 25, videoId: "oYcUB6b8ifc" },
+        { artist: "NCT WISH", title: "Yushi and His Habit", tag: "Variety", vibe: "idk???????", submitter: "Krista", sheetRow: 26, videoId: "yzxf0aUzxvo" },
+        { artist: "NCT U", title: "Make A Wish", tag: "DP", vibe: "the bounciest", submitter: "FickleFairy", sheetRow: 27, videoId: "G62oeL14rQw" },
+        { artist: "TREASURE", title: "Beautiful", tag: "MV", vibe: "If hopecore treasure has no fans, then I am dead.", submitter: "Klára", sheetRow: 28, videoId: "4rw9ld5FMNs" },
+        { artist: "WayV", title: "4 Walls", tag: "DP", vibe: "Yep.", submitter: "MamaJoss", sheetRow: 29, videoId: "02l-aRt5f_s" },
       ]
     },
   ]
@@ -397,10 +397,9 @@ const data = {
 // Set to null for no comebacks; array of {seed,artist,title,videoId,sheetRow} for active week
 // sheetRow is 0-based index into the sheet
 const comebacks = [
-  { seed: 1, artist: "TAEYEON", title: "Unspecial", videoId: "facbcD1b2B4", sheetRow: 1 },
-  { seed: 2, artist: "ATEEZ", title: "UP", videoId: "SGovymtCzvA", sheetRow: 2 },
-  { seed: 3, artist: "AKMU", title: "The Guest", videoId: "UiUPgx8MmG0", sheetRow: 3 },
-  { seed: 4, artist: "Seungmin", title: "FOR.EVER", videoId: "iaFyJacajwY", sheetRow: 4 },
+  { seed: 1, artist: "CODE KUNST ft. Jungkook", title: "Love is Blind", videoId: "VkpkUWj_hgQ", sheetRow: 1 },
+  { seed: 2, artist: "LISA", title: "Christmas Came Early", videoId: "DJ4v8fUcTvA", sheetRow: 2 },
+  { seed: 3, artist: "CHUU", title: "Christmas Tree", videoId: "Yvax5TzHtUs", sheetRow: 3 },
 ];
 
 // ─── Album streams ────────────────────────────────────────────────────────────
@@ -418,10 +417,16 @@ const isAlbumStream = () => Array.isArray(ALBUMS) && ALBUMS.length > 0;
 // column K of last week's tab), or null to type it in the dock.
 const FREE_PICKS = {
   draw: [
-    { name: "Pichi Nane", patron: "Pichi Nane" },
+    { name: "Kayleigh", patron: "Kayleigh Skinner" },
+    { name: "Yaya", patron: "Yaya vantae" },
+    { name: "Liliya", patron: "Liliya" },
     { name: "Mirva", patron: "Mirva Lemponen" },
+    { name: "Sui💜JK", patron: "Sui Hlawn Par" },
+    { name: "Laker", patron: "Vie" },
+    { name: "once", patron: "I" },
+    { name: "mimi", patron: "mimi" },
   ],
-  fave: { name: "Mercy", patron: "Sweetmercy", artist: "Wheein", title: "The Symphony of Fxxkboys" },
+  fave: { name: "Diz", patron: "Diz", artist: "Purple Kiss", title: "Mmmh (Kai Cover)" },
 };
 
 // ─── Pre-show ─────────────────────────────────────────────────────────────────
@@ -430,7 +435,7 @@ const FREE_PICKS = {
 // replace YouTube's title on the stream's now-playing card. dur ("3:34") is only needed for a video the page can't
 // measure (its owner blocks embedding: the list shows a ?). Set PRESHOW = null for a week without one.
 const PRESHOW = [
-  { videoId: "xnwOfIiZ-zQ", artist: "Wheein", title: "The Symphony of Fxxkboys" },   // last stream's favourite
+  { videoId: "0LCjDy9DZA4", artist: "Purple Kiss", title: "Mmmh (Kai Cover)" },   // last stream's favourite
 ];
 
 // A Twitch poll holds 5 options: up to 5 comebacks is one poll; 6 to 10 split into two by snake seeding (odd seeds → poll 1, even → poll 2)
