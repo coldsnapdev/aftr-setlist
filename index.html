@@ -96,6 +96,7 @@
   .playlist-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
   .poll-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--twitch-dark); background: #fff; color: var(--twitch); cursor: pointer; font-weight: 600; flex-shrink: 0; white-space: nowrap; transition: all 0.12s; }
   .poll-btn:hover { background: var(--twitch); color: #fff; }
+  .poll-btn.list-on { background: var(--twitch); color: #fff; }
   .sheet-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #1a7a3c; background: #fff; color: #1a7a3c; cursor: pointer; font-weight: 600; white-space: nowrap; transition: all 0.12s; margin-left: 4px; vertical-align: middle; }
   .sheet-btn:hover { background: #1a7a3c; color: #fff; }
   .sheet-btn:disabled { opacity: 0.5; cursor: default; }
@@ -249,6 +250,7 @@
     <div class="legend-item" style="margin-left:8px;color:#888"><span class="tag">MV</span> Music video &nbsp;<span class="tag">Live</span> Live performance &nbsp;<span class="tag">PV</span> Performance video &nbsp;<span class="tag">DP</span> Dance practice &nbsp;<span class="tag">Cover</span> Cover &nbsp;<span class="tag">OST</span> OST &nbsp;<span class="tag">Variety</span> Variety</div>
     <div class="poll-duration-wrap" style="margin-left:auto">
       Poll duration: <input type="number" class="poll-duration" id="pollDuration" value="120" min="15" max="1800"> sec
+      <label style="margin-left:12px;cursor:pointer" title="When the last song in a category finishes, start that category's poll by itself (once per category)"><input type="checkbox" id="autoPoll" onchange="saveAutoPoll(this.checked)"> Poll automatically when a category ends</label>
     </div>
   </div>
 
@@ -558,6 +560,7 @@ function startObs(pw) {
       if (type === 'CustomEvent' && d && d.aftr === 'yt' && d.ev === 'ended') { onVideoEnded(d); return; }
       if (type === 'CustomEvent' && d && d.aftr === 'live-cmd' && d.cmd === 'next') { skipToNext(); return; }
       if (type === 'CustomEvent' && d && d.aftr === 'live-cmd' && /^preshow-/.test(d.cmd)) { preshowCmd(d.cmd); return; }
+      if (type === 'CustomEvent' && d && d.aftr === 'live-cmd' && d.cmd === 'catlist') { catListCmd(d); return; }
       if (type === 'CustomEvent' && d && d.aftr === 'freepicks-record') { onFreePicksRecord(d); return; }
       if (type === 'CustomEvent' && d && d.aftr === 'live-autoplay') { autoplay = { ...autoplay, ...d, seen: Date.now() }; return; }
       if (type !== 'CustomEvent' || !d || d.aftr !== 'live-overlay-hb') return;
@@ -571,7 +574,7 @@ function startObs(pw) {
 function obsSend(data) { if (obs && obs.ready) obs.call('BroadcastCustomEvent', { eventData: { aftr: 'live', ...data } }).catch(() => {}); }
 function syncObs() {
   if (onAir) obsSend({ cmd: 'np-show', ...onAir, announce: false });
-  if (pollWatch && pollWatch.last) obsSend(pollWatch.last);
+  if (catList) sendCatList(); else if (pollWatch && pollWatch.last) obsSend(pollWatch.last);
 }
 function updateObsUI() {
   const btn = document.getElementById('obsBtn'), st = document.getElementById('obsStatus'), tx = document.getElementById('obsStatusText');
@@ -642,6 +645,7 @@ function onVideoEnded(d) {
     else { videoNote = 'pre-show finished'; setOnAir(null); announceNext(); }
     return;
   }
+  if (!nextOf(onAir.key) && !/^(cb|al|pre)__/.test(onAir.key)) { autoPollCategory(onAir.key.split('__')[0]); return; }
   if (!autoplay.enabled) return;
   if (autoplay.stopAfter) {
     obs && obs.ready && obs.call('BroadcastCustomEvent', { eventData: { aftr: 'live-autoplay-consumed' } }).catch(() => {});
@@ -672,7 +676,7 @@ function announceNext() {
   obs.call('BroadcastCustomEvent', { eventData: { aftr: 'live-next',
     current: onAir ? (onAir.kind === 'album' ? `${onAir.title} (${onAir.trackNo}/${onAir.trackCount})` : `${onAir.artist ? onAir.artist + ' – ' : ''}${onAir.title}`) : null, album: !!(onAir && onAir.kind === 'album'), next: nx ? nx.label : null, videoId: onAir ? onAir.videoId : null, changedAt: onAirChangedAt, streamType: isAlbumStream() ? 'albums' : 'jukebox', single: !!(onAir && onAir.key.startsWith('cb__')),
     // For the dock's run of show: the categories in order, and which one is on screen.
-    sheet: SHEET_NAME, category: onAir ? onAir.category : null, cats: (data.categories || []).map(c => c.title), comebackCount: Array.isArray(comebacks) ? comebacks.length : 0 } }).catch(() => {});
+    sheet: SHEET_NAME, category: onAir ? onAir.category : null, cats: (data.categories || []).map(c => c.title), catList: catListTitle(), comebackCount: Array.isArray(comebacks) ? comebacks.length : 0 } }).catch(() => {});
 }
 setInterval(announceNext, 5000);
 
@@ -688,6 +692,7 @@ function setOnAir(info) {
   if (info && info.key.startsWith('pre__')) info.announce = false;   // no "New category" card for the pre-show
   else if (info) { info.announce = info.category !== lastCategory; lastCategory = info.category; localStorage.setItem(LASTCAT_KEY, lastCategory); }
   onAir = info;
+  if (info && catList) hideCatList(true);   // the song list stays up only until the next song goes on screen
   if (info) info.videoId = info.videoId || null;
   if (info) localStorage.setItem(ONAIR_KEY, JSON.stringify(info)); else localStorage.removeItem(ONAIR_KEY);
   if (info) obsSend({ cmd: 'np-show', ...info, announceMs: (autoplay.catSec || 6) * 1000 }); else obsSend({ cmd: 'np-hide' });
@@ -729,10 +734,10 @@ function toggleComebackOnAir(videoId, fromAutoplay) {
 
 // ─── Live poll results for the overlay ────────────────────────────────────────
 let pollWatch = null;
-function watchPoll(id, labels) {
+function watchPoll(id, labels, catId) {
   if (pollWatch) clearInterval(pollWatch.timer);
-  try { localStorage.setItem('aftr_poll_labels__' + id, JSON.stringify(labels || [])); } catch {}
-  pollWatch = { id, labels: labels || [], last: null, timer: setInterval(checkPoll, 2000) };
+  try { localStorage.setItem('aftr_poll_labels__' + id, JSON.stringify(labels || [])); if (catId) localStorage.setItem('aftr_poll_cat__' + id, catId); } catch {}
+  pollWatch = { id, labels: labels || [], catId: catId || null, last: null, timer: setInterval(checkPoll, 2000) };
   checkPoll();
 }
 async function checkPoll() {
@@ -745,9 +750,9 @@ async function checkPoll() {
     if (!p || pollWatch !== w) return;
     w.last = { cmd: 'poll-update', id: p.id, title: p.title, status: p.status,
       choices: p.choices.map(c => ({ title: c.title, votes: c.votes || 0 })), labels: w.labels,
-      endsAt: new Date(p.started_at).getTime() + p.duration * 1000, holdMs: 20000 };
-    obsSend(w.last);
-    if (p.status !== 'ACTIVE') { clearInterval(w.timer); w.timer = null; }
+      endsAt: new Date(p.started_at).getTime() + p.duration * 1000, holdMs: w.catId ? WINNER_HOLD_MS + 5000 : 20000 };
+    if (!(catList && p.status !== 'ACTIVE')) obsSend(w.last);
+    if (p.status !== 'ACTIVE') { clearInterval(w.timer); w.timer = null; if (w.catId && !w.listed) pollFinished(w, p); }
   } catch {}
 }
 // After a page reload mid-poll, pick the running poll back up.
@@ -759,9 +764,90 @@ async function resumePollWatch() {
     const p = ((await r.json()).data || [])[0];
     if (p && p.status === 'ACTIVE') {
       let labels = []; try { labels = JSON.parse(localStorage.getItem('aftr_poll_labels__' + p.id) || '[]'); } catch {}
-      watchPoll(p.id, labels);
+      watchPoll(p.id, labels, localStorage.getItem('aftr_poll_cat__' + p.id));
     }
   } catch {}
+}
+
+// ─── End of a category: poll, winner, then the category's songs ───────────────
+// When the last song in a category finishes, its poll starts by itself (tick-box beside the poll duration; once per
+// category). When the poll closes, the result stays on stream for WINNER_HOLD_MS with the winner highlighted, then the
+// same spot shows the category's songs, winner marked, until the next song goes on screen or Hide songs is pressed.
+const WINNER_HOLD_MS = 10000;
+const AUTOPOLL_KEY = 'aftr_autopoll', POLLED_KEY = 'aftr_polled__' + SHEET_NAME, CATLIST_KEY = 'aftr_catlist__' + SHEET_NAME;
+let polledCats = new Set(); try { polledCats = new Set(JSON.parse(localStorage.getItem(POLLED_KEY) || '[]')); } catch {}
+let catList = null; try { catList = JSON.parse(localStorage.getItem(CATLIST_KEY) || 'null'); } catch {}
+function autoPollOn() { return localStorage.getItem(AUTOPOLL_KEY) !== '0'; }
+function saveAutoPoll(on) { localStorage.setItem(AUTOPOLL_KEY, on ? '1' : '0'); }
+{ const el = document.getElementById('autoPoll'); if (el) el.checked = autoPollOn(); }
+function markPolled(catId) { polledCats.add(catId); localStorage.setItem(POLLED_KEY, JSON.stringify([...polledCats])); }
+async function autoPollCategory(catId) {
+  const cat = data.categories.find(c => c.id === catId); if (!cat) return;
+  if (!autoPollOn()) { videoNote = 'end of the category'; updateObsUI(); return; }
+  if (polledCats.has(catId)) { videoNote = 'end of the category (its poll has already run)'; updateObsUI(); return; }
+  if (!twitchToken) { videoNote = 'end of the category: Twitch isn\'t connected, so no poll was started'; updateObsUI(); return; }
+  markPolled(catId);
+  const opts = buildPollOptions(cat.songs);
+  const dur = parseInt(document.getElementById('pollDuration').value) || 120;
+  const points = Math.max(1, parseInt(document.getElementById('pollPoints_' + catId)?.value) || 1000);
+  try {
+    const r = await fetch('https://api.twitch.tv/helix/polls', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + twitchToken, 'Client-Id': TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ broadcaster_id: twitchUserId, title: `${cat.title} — favourite song?`, choices: opts.map(o => ({ title: o.text })), duration: dur, channel_points_voting_enabled: true, channel_points_per_vote: points })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.message || ('HTTP ' + r.status));
+    const poll = j.data && j.data[0];
+    if (poll) watchPoll(poll.id, opts.map(o => o.original), catId);
+    videoNote = `end of the category: poll started (${dur} s)`;
+  } catch (e) { polledCats.delete(catId); localStorage.setItem(POLLED_KEY, JSON.stringify([...polledCats])); videoNote = 'end of the category: the poll didn\'t start (' + e.message + ')'; alertSheet('The category poll didn\'t start: ' + e.message); }
+  updateObsUI(); render();
+}
+function pollFinished(w, p) {
+  w.listed = true;
+  const top = Math.max(0, ...p.choices.map(c => c.votes || 0));
+  const winIdx = top > 0 ? p.choices.map((c, i) => (c.votes || 0) === top ? i : -1).filter(i => i >= 0) : [];
+  const cat = data.categories.find(c => c.id === w.catId);
+  if (cat) winIdx.forEach(i => winners.add(rowId(cat.id, i)));   // on this page only; Write to sheet as usual
+  render();
+  const at = onAirChangedAt;
+  setTimeout(() => { if (onAirChangedAt === at) showCatList(w.catId, winIdx); }, WINNER_HOLD_MS);
+}
+function sendCatList() {
+  const cat = catList && data.categories.find(c => c.id === catList.catId); if (!cat) return;
+  obsSend({ cmd: 'poll-hide' });
+  obsSend({ cmd: 'cat-list-show', catId: cat.id, title: cat.title,
+    songs: cat.songs.map((s, i) => ({ artist: s.artist, title: s.title, tag: s.tag || '', submitter: (s.submitter || '').trim(), win: catList.win.includes(i) })) });
+}
+function showCatList(catId, win) {
+  catList = { catId, win: win || [] };
+  localStorage.setItem(CATLIST_KEY, JSON.stringify(catList));
+  sendCatList(); render(); announceNext();
+}
+function hideCatList(quiet) {
+  catList = null; localStorage.removeItem(CATLIST_KEY);
+  obsSend({ cmd: 'cat-list-hide' });
+  if (!quiet) render();
+  setTimeout(announceNext, 0);
+}
+function toggleCatList(catId) {
+  if (catList && catList.catId === catId) { hideCatList(); return; }
+  // Shown by hand: mark any winners already ticked on this page.
+  const cat = data.categories.find(c => c.id === catId);
+  showCatList(catId, cat ? cat.songs.map((s, i) => winners.has(rowId(catId, i)) ? i : -1).filter(i => i >= 0) : []);
+}
+// From the AFTR Live dock (its Show songs button or keypad): show a category's songs by name, or hide them.
+function catListCmd(d) {
+  if (!d.show) { if (catList) hideCatList(); return; }
+  const cat = data.categories.find(c => c.title === d.category);
+  if (cat && !(catList && catList.catId === cat.id)) toggleCatList(cat.id);
+  announceNext();
+}
+function catListTitle() { const c = catList && data.categories.find(x => x.id === catList.catId); return c ? c.title : null; }
+function listBtn(catId) {
+  const on = catList && catList.catId === catId;
+  return `<button class="poll-btn${on ? ' list-on' : ''}" title="Show this category's songs on stream, where the poll goes" onclick="toggleCatList('${catId}')">${on ? 'Hide songs' : 'Show songs'}</button>`;
 }
 
 // ─── Poll helpers ─────────────────────────────────────────────────────────────
@@ -830,7 +916,7 @@ async function confirmPoll() {
       btn.textContent = 'Poll started!'; btn.classList.add('success'); setTimeout(() => closePollModal(), 1500);
       const started = await r.json().catch(() => null);
       const poll = started && started.data && started.data[0];
-      if (poll) watchPoll(poll.id, opts.map(o => o.original));
+      if (poll) { watchPoll(poll.id, opts.map(o => o.original), isComeback ? null : target.id); if (!isComeback) markPolled(target.id); }
     }
     else { const err = await r.json(); btn.textContent = 'Failed — try again'; btn.disabled = false; alert(`Poll failed: ${err.message || 'Unknown error'}`); }
   } catch { btn.textContent = 'Error — try again'; btn.disabled = false; }
@@ -1253,7 +1339,7 @@ function render() {
   let html = '';
   data.categories.forEach(cat => {
     if (hidden.has(cat.id)) return;
-    html += `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">${cat.title}</span>${cat.sub ? `<span class="section-sub">${cat.sub}</span>` : ''}</div><div class="section-actions">${playlistBtn(cat.playlistUrl)}${pollBtn(cat.id)}</div></div>${makeTable(cat.id, cat.songs)}</div>`;
+    html += `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">${cat.title}</span>${cat.sub ? `<span class="section-sub">${cat.sub}</span>` : ''}</div><div class="section-actions">${listBtn(cat.id)}${playlistBtn(cat.playlistUrl)}${pollBtn(cat.id)}</div></div>${makeTable(cat.id, cat.songs)}</div>`;
   });
   el.innerHTML = html;
   renderComebacks();
