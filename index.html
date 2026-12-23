@@ -258,10 +258,10 @@
   <div class="controls">
     <button class="ctrl all-btn active" onclick="toggleAll(this)">All</button>
     <button class="ctrl active" data-cat="comebacks" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Comebacks</button>
-    <button class="ctrl active" data-cat="YG" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">YG</button>
-    <button class="ctrl active" data-cat="SM" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">SM</button>
-    <button class="ctrl active" data-cat="Other" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Other</button>
-    <button class="ctrl active" data-cat="Time" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">We had time</button>
+    <button class="ctrl active" data-cat="A" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Group A</button>
+    <button class="ctrl active" data-cat="B" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Group B</button>
+    <button class="ctrl active" data-cat="C" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Group C</button>
+    <button class="ctrl active" data-cat="D" onclick="toggleCat(this)" oncontextmenu="event.preventDefault();soloCat(this)">Group D</button>
     <div class="font-slider-wrap">
       <span class="font-slider-label">A</span>
       <input type="range" min="12" max="28" value="19" class="font-slider" id="fontSlider" oninput="setFontSize(this.value)">
@@ -333,55 +333,59 @@
 const TWITCH_CLIENT_ID    = 'umh17eumefmyh0l2ovp3sqogfo5bi1';
 const TWITCH_REDIRECT_URI = 'https://coldsnapdev.github.io/aftr-setlist/';
 const TWITCH_SCOPES       = 'channel:manage:polls';
-const STREAM_DATE_DEFAULT = '11th December 2026';
-const SHEET_NAME = 'December 11th Playlist';
+const STREAM_DATE_DEFAULT = '23rd December 2026';
+const SHEET_NAME = 'December 23rd Playlist';
 const WORKER_URL = 'https://aftr-setlist.simon-chilley.workers.dev';
 const POLL_MAX_CHARS      = 25;
 
 const data = {
   categories: [
     {
-      id: "YG",
-      title: "YG",
-      sub: "YG Entertainment",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=3D8IjUemw1c,GBZyclrNlQM,3JvKNtTN3jk,f0-Oq0kh298',
+      id: "A",
+      title: "Group A",
+      sub: "Song of the Year",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=_gyultVTesk,wG7pnZttup8,F-NcvXY8_vU,sHRSiPhOT28',
       songs: [
-        { artist: "TREASURE", title: "IF I + FREE YØUR MIND + SHOCK", tag: "MAMA", vibe: "", submitter: "20 of you", sheetRow: 7, videoId: "3D8IjUemw1c" },
-        { artist: "TREASURE", title: "Intro + SHOCK + IF I", tag: "KGMA", vibe: "", submitter: "7 of you", sheetRow: 8, videoId: "GBZyclrNlQM" },
-        { artist: "BABYMONSTER", title: "A Music Interstellar", tag: "MAMA", vibe: "", submitter: "2 of you", sheetRow: 9, videoId: "3JvKNtTN3jk" },
-        { artist: "BIGBANG", title: "BAD + LIVE FAST DIE SLOW + GiiiRIP + BiiiG", tag: "MAMA", vibe: "", submitter: "4 of you", sheetRow: 10, videoId: "f0-Oq0kh298" },
+        { artist: "BTS", title: "2.0", tag: "MV", vibe: "Seed 1", submitter: "", sheetRow: 7, videoId: "_gyultVTesk" },
+        { artist: "NCT DREAM", title: "Boogie Woogie", tag: "MV", vibe: "Seed 8", submitter: "", sheetRow: 8, videoId: "wG7pnZttup8" },
+        { artist: "&TEAM", title: "Mark on Me", tag: "MV", vibe: "Seed 9", submitter: "", sheetRow: 9, videoId: "F-NcvXY8_vU" },
+        { artist: "Billlie", title: "WORK", tag: "Performance Video", vibe: "Seed 16", submitter: "", sheetRow: 10, videoId: "sHRSiPhOT28" },
       ]
     },
     {
-      id: "SM",
-      title: "SM",
-      sub: "SM Entertainment",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=s2EDxhE2XuM,NK6M0ysRxo8,urBeoxcGig8',
+      id: "B",
+      title: "Group B",
+      sub: "Song of the Year",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=D968qfUZMUE,-q_S27LbNKU,QERKD90hG98,ItSKahBISg0',
       songs: [
-        { artist: "NCT 127", title: "Cherry Bomb + Kick It + Piñata + Blingy", tag: "MMA", vibe: "", submitter: "9 of you", sheetRow: 12, videoId: "s2EDxhE2XuM" },
-        { artist: "NCT DREAM", title: "BOOM + Better Than Gold + Boogie Woogie", tag: "MMA", vibe: "", submitter: "3 of you", sheetRow: 13, videoId: "NK6M0ysRxo8" },
-        { artist: "RIIZE", title: "Intro + Overdrive + Do Your Dance", tag: "AAA", vibe: "", submitter: "2 of you", sheetRow: 14, videoId: "urBeoxcGig8" },
+        { artist: "A2O LITE, A2O", title: "NEON", tag: "MV", vibe: "Seed 2", submitter: "", sheetRow: 12, videoId: "D968qfUZMUE" },
+        { artist: "ATEEZ", title: "BAD", tag: "MV", vibe: "Seed 7", submitter: "", sheetRow: 13, videoId: "-q_S27LbNKU" },
+        { artist: "TREASURE", title: "IF I", tag: "MV", vibe: "Seed 10", submitter: "", sheetRow: 14, videoId: "QERKD90hG98" },
+        { artist: "YENA", title: "Catch Catch", tag: "MV", vibe: "Seed 15", submitter: "", sheetRow: 15, videoId: "ItSKahBISg0" },
       ]
     },
     {
-      id: "Other",
-      title: "Other",
-      sub: "HYBE",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=nb0MxHSoCI4,ON9_5Zq2HNY,n9iu72mjil0',
+      id: "C",
+      title: "Group C",
+      sub: "Song of the Year",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=U6BDbXIah-Y,BWfKkqo1Mk8,BZ4UzthYTss,ae9Xvl-eln8',
       songs: [
-        { artist: "CORTIS", title: "MONEYMONEYMONEY + REDRED + YOUNGCREATORCREW", tag: "MMA", vibe: "", submitter: "4 of you", sheetRow: 16, videoId: "nb0MxHSoCI4" },
-        { artist: "&TEAM", title: "Good Boy + Love Jang", tag: "AAA", vibe: "", submitter: "3 of you", sheetRow: 17, videoId: "ON9_5Zq2HNY" },
-        { artist: "ENHYPEN", title: "Paradise x Dune", tag: "MAMA", vibe: "", submitter: "2 of you", sheetRow: 18, videoId: "n9iu72mjil0" },
+        { artist: "CORTIS", title: "REDRED", tag: "MV", vibe: "Seed 3", submitter: "", sheetRow: 17, videoId: "U6BDbXIah-Y" },
+        { artist: "EXO", title: "Crown", tag: "MV", vibe: "Seed 6", submitter: "", sheetRow: 18, videoId: "BWfKkqo1Mk8" },
+        { artist: "Stray Kids", title: "This & That", tag: "MV", vibe: "Seed 11", submitter: "", sheetRow: 19, videoId: "BZ4UzthYTss" },
+        { artist: "XLOV", title: "Hush", tag: "MV", vibe: "Seed 14", submitter: "", sheetRow: 20, videoId: "ae9Xvl-eln8" },
       ]
     },
     {
-      id: "Time",
-      title: "We had time",
-      sub: "Bonus round",
-      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=cqd5M6f5l60,BrFOiHPH7mg',
+      id: "D",
+      title: "Group D",
+      sub: "Song of the Year",
+      playlistUrl: 'https://www.youtube.com/watch_videos?video_ids=oC6brLXQe4I,L8ZnXgbyUuc,83C3TZ4Zm_o,BjFX1eugZ-Y',
       songs: [
-        { artist: "NCT WISH", title: "Boy Meets Girl + We Own This Street + I SPY", tag: "MMA", vibe: "", submitter: "2 of you", sheetRow: 26, videoId: "cqd5M6f5l60" },
-        { artist: "ATEEZ", title: "UP + Drip + BAD", tag: "MMA", vibe: "", submitter: "Tierany", sheetRow: 27, videoId: "BrFOiHPH7mg" },
+        { artist: "BABYMONSTER", title: "DESERVE", tag: "MV", vibe: "Seed 4", submitter: "", sheetRow: 22, videoId: "oC6brLXQe4I" },
+        { artist: "BIGBANG", title: "BiiiG", tag: "MV", vibe: "Seed 5", submitter: "", sheetRow: 23, videoId: "L8ZnXgbyUuc" },
+        { artist: "aespa", title: "LEMONADE", tag: "MV", vibe: "Seed 12", submitter: "", sheetRow: 24, videoId: "83C3TZ4Zm_o" },
+        { artist: "NCT 127", title: "Blingy", tag: "MV", vibe: "Seed 13", submitter: "", sheetRow: 25, videoId: "BjFX1eugZ-Y" },
       ]
     },
   ]
@@ -416,8 +420,22 @@ const FREE_PICKS = {
 // replace YouTube's title on the stream's now-playing card. dur ("3:34") is only needed for a video the page can't
 // measure (its owner blocks embedding: the list shows a ?). Set PRESHOW = null for a week without one.
 const PRESHOW = [
-  { videoId: "EwkGsBMumgU", artist: "Stray Kids", title: "Bye Bye Bye | Chk Chk Boom (2024 AMAs)" },
+  { videoId: "dMf6YlGsv0U", artist: "J.Y. Park", title: "WET" },
 ];
+// What the pre-show is called on this page and on the stream's now-playing card.
+const PRESHOW_LABEL = 'Honourable Mention';
+
+// ─── Grand final ──────────────────────────────────────────────────────────────
+// For tournament streams: a Grand Final section under the categories lists each category's winner (from its poll, or
+// ticked by hand) and starts a poll between them. Set GRAND_FINAL = null for a normal week.
+const GRAND_FINAL = { title: 'Grand Final', sub: 'Song of the Year 2026' };
+function finalCat() {
+  if (!GRAND_FINAL) return null;
+  const songs = [];
+  data.categories.forEach(c => c.songs.forEach((s, i) => { if (winners.has(rowId(c.id, i))) songs.push({ ...s, group: c.title }); }));
+  return { id: 'FINAL', title: GRAND_FINAL.title, sub: GRAND_FINAL.sub, songs };
+}
+const pollCat = catId => catId === 'FINAL' ? finalCat() : data.categories.find(c => c.id === catId);
 
 // A Twitch poll holds 5 options: up to 5 comebacks is one poll; 6 to 10 split into two by snake seeding (odd seeds → poll 1, even → poll 2)
 const COMEBACK_POLLS = (comebacks && comebacks.length > 5) ? 2 : 1;
@@ -834,7 +852,8 @@ function truncate(str, max) { return str.length <= max ? { text: str, truncated:
 function buildPollOptions(songs) { return songs.map(s => { const raw = `${s.artist} – ${s.title}`; const { text, truncated } = truncate(raw, POLL_MAX_CHARS); return { text, truncated, original: raw }; }); }
 
 function openPollModal(catId) {
-  const cat = data.categories.find(c => c.id === catId); if (!cat) return;
+  const cat = pollCat(catId); if (!cat) return;
+  if (catId === 'FINAL' && (cat.songs.length < 2 || cat.songs.length > 5)) { alert(`The grand final needs 2 to 5 songs; ${cat.songs.length} category winner${cat.songs.length === 1 ? ' is' : 's are'} ticked. Tick one winner per group first (click its row).`); return; }
   pendingPollCat = cat;
   pendingComebackPoll = null;
   const opts = buildPollOptions(cat.songs);
@@ -871,6 +890,7 @@ async function confirmPoll() {
   const isComeback = !!pendingComebackPoll;
   const target = isComeback ? pendingComebackPoll : pendingPollCat;
   if (!target || !twitchToken) return;
+  if (!isComeback && pendingPollCat.id === 'FINAL') pendingPollCat = finalCat();
   const songs = isComeback ? pendingComebackPoll.songs : pendingPollCat.songs;
   const opts = buildPollOptions(songs);
   const dur = parseInt(document.getElementById('pollDuration').value) || 120;
@@ -895,7 +915,8 @@ async function confirmPoll() {
       btn.textContent = 'Poll started!'; btn.classList.add('success'); setTimeout(() => closePollModal(), 1500);
       const started = await r.json().catch(() => null);
       const poll = started && started.data && started.data[0];
-      if (poll) { watchPoll(poll.id, opts.map(o => o.original), isComeback ? null : target.id); if (!isComeback) markPolled(target.id); }
+      const isFinal = !isComeback && target.id === 'FINAL';
+      if (poll) { watchPoll(poll.id, opts.map(o => o.original), isComeback || isFinal ? null : target.id); if (!isComeback && !isFinal) markPolled(target.id); }
     }
     else { const err = await r.json(); btn.textContent = 'Failed — try again'; btn.disabled = false; alert(`Poll failed: ${err.message || 'Unknown error'}`); }
   } catch { btn.textContent = 'Error — try again'; btn.disabled = false; }
@@ -1270,7 +1291,7 @@ function renderPreshow() {
     const len = m.dur > 0 ? fmtLen(m.dur) : parseLen(it.dur) ? fmtLen(parseLen(it.dur)) : m.failed ? `<span class="pre-warn" title="Couldn't measure: ${m.failed}. Add its length to the sheet.">?</span>` : '…';
     return `<tr class="${onAir && onAir.key === key ? 'on-air' : ''}"><td class="td-num">${i + 1}</td><td class="td-title"><button class="onair-btn" title="Show on stream" onclick="event.stopPropagation();togglePreshowOnAir(${i})">&#9654;</button>${preLabel(i)}</td><td class="pre-len">${len}</td></tr>`;
   }).join('');
-  el.innerHTML = `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">Pre-show</span><span class="section-sub">${preChecking ? 'measuring the videos…' : `${items.length} video${items.length > 1 ? 's' : ''} · ${fmtLen(total)} in total`}${failed ? ` · <span class="pre-warn">${failed} couldn't be measured (hover the ?)</span>` : ''}</span></div></div><table><tbody>${rows}</tbody></table></div>`;
+  el.innerHTML = `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">${PRESHOW_LABEL}</span><span class="section-sub">${preChecking ? 'measuring the videos…' : `${items.length} video${items.length > 1 ? 's' : ''} · ${fmtLen(total)} in total`}${failed ? ` · <span class="pre-warn">${failed} couldn't be measured (hover the ?)</span>` : ''}</span></div></div><table><tbody>${rows}</tbody></table></div>`;
 }
 function sendPreshowInfo() {
   // Sent even with no pre-show videos, so the AFTR Live dock knows the setlist is connected.
@@ -1293,7 +1314,7 @@ function togglePreshowOnAir(i, fromAutoplay) {
 function setPreshowOnAir(i, play) {
   const key = 'pre__' + i, it = preItems()[i]; if (!it) return;
   const m = preLen[it.videoId] || {};
-  setOnAir({ key, category: 'Pre-show', categorySub: '', artist: it.artist || '', title: it.title || m.title || '', tag: '', submitter: '' });
+  setOnAir({ key, category: PRESHOW_LABEL, categorySub: '', artist: it.artist || '', title: it.title || m.title || '', tag: '', submitter: '' });
   lastEnded = null;
   loadVideo(it.videoId, !!play);
   announceNext();
@@ -1320,6 +1341,13 @@ function render() {
     if (hidden.has(cat.id)) return;
     html += `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">${cat.title}</span>${cat.sub ? `<span class="section-sub">${cat.sub}</span>` : ''}</div><div class="section-actions">${listBtn(cat.id)}${playlistBtn(cat.playlistUrl)}${pollBtn(cat.id)}</div></div>${makeTable(cat.id, cat.songs)}</div>`;
   });
+  const fc = finalCat();
+  if (fc) {
+    const n = data.categories.length;
+    const rows = fc.songs.map(s => `<tr class="winner"><td class="td-artist">${s.artist}</td><td class="td-title">${s.title}</td><td class="td-vibe">${s.group}</td><td class="td-sub"></td><td class="td-status"></td></tr>`).join('');
+    html += `<div class="section"><div class="section-header"><div class="section-left"><span class="section-title">${fc.title}</span><span class="section-sub">${fc.songs.length} of ${n} group winners in · ${fc.sub}</span></div><div class="section-actions">${pollBtn('FINAL')}</div></div>` +
+      (rows ? `<table><colgroup><col class="c-artist"><col class="c-title"><col class="c-vibe"><col class="c-sub"><col class="c-status"></colgroup><tbody>${rows}</tbody></table>` : `<p class="page-sub" style="padding:10px 14px">Each group's winner appears here once its poll closes (or click a row above to tick it).</p>`) + `</div>`;
+  }
   el.innerHTML = html;
   renderComebacks();
   const slider = document.getElementById('fontSlider');
